@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAY Organics — Nature's Sunshine Underground</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --spore: #c8f566;
+            --myco: #0d1a0d;
+            --forest-dark: #082808;
+            --forest-mid: #112e11;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--myco); color: #f0faf0; font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+        /* ── NAV ── */
+        nav { position: fixed; top: 0; width: 100%; z-index: 100; background: rgba(13,26,13,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(200,245,102,0.08); padding: 1rem 2rem; }
+        .nav-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { display: flex; align-items: center; gap: 8px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.25rem; text-decoration: none; color: #f0faf0; }
+        .nav-links a { color: #9ca3af; text-decoration: none; margin-left: 2rem; font-size: 0.9rem; letter-spacing: 0.05em; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--spore); }
+
+        /* ── HERO ── */
+        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; }
+        .hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1800&q=80'); background-size: cover; background-position: center; }
+        .hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(13,26,13,0.92) 0%, rgba(13,26,13,0.7) 50%, rgba(8,40,8,0.88) 100%); }
+        .hero-content { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+        .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(200,245,102,0.1); border: 1px solid rgba(200,245,102,0.25); border-radius: 100px; padding: 6px 16px; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--spore); margin-bottom: 2rem; }
+        .hero-tag::before { content: ''; width: 6px; height: 6px; background: var(--spore); border-radius: 50%; }
+        h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 7vw, 6rem); line-height: 1.05; font-weight: 900; max-width: 800px; margin-bottom: 1.5rem; }
+        h1 span { color: var(--spore); font-style: italic; }
+        .hero-sub { color: #9ca3af; font-size: 1.1rem; max-width: 480px; line-height: 1.7; margin-bottom: 2.5rem; }
+        .btn-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn-primary { background: var(--spore); color: var(--myco); font-weight: 700; padding: 14px 32px; border-radius: 100px; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.05em; transition: all 0.3s; display: inline-block; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(200,245,102,0.35); }
+        .btn-ghost { border: 1px solid rgba(200,245,102,0.3); color: var(--spore); padding: 14px 32px; border-radius: 100px; text-decoration: none; font-size: 0.9rem; letter-spacing: 0.05em; transition: all 0.3s; display: inline-block; }
+        .btn-ghost:hover { background: rgba(200,245,102,0.08); }
+        .hero-stats { position: absolute; right: 2rem; bottom: 6rem; display: flex; flex-direction: column; gap: 1.5rem; z-index: 2; }
+        .stat { text-align: right; }
+        .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--spore); }
+        .stat-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: #6b7280; }
+        .scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px; color: #4b5563; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; }
+        .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--spore), transparent); animation: scrollPulse 2s infinite; }
+        @keyframes scrollPulse { 0%,100%{ opacity: 0.4 } 50%{ opacity: 1 } }
+
+        /* ── ABOUT STRIP ── */
+        .about-strip { padding: 5rem 2rem; max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-img-wrap { position: relative; border-radius: 2rem; overflow: hidden; aspect-ratio: 4/3; }
+        .about-img-wrap img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8); }
+        .about-img-wrap::after { content: ''; position: absolute; inset: 0; border: 1px solid rgba(200,245,102,0.15); border-radius: 2rem; pointer-events: none; }
+        .accent-box { position: absolute; bottom: -1.5rem; right: -1.5rem; background: var(--spore); color: var(--myco); border-radius: 1.5rem; padding: 1.5rem; font-weight: 700; font-size: 0.85rem; line-height: 1.4; }
+        .section-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--spore); margin-bottom: 1rem; }
+        h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.2; margin-bottom: 1.25rem; }
+        .about-text { color: #9ca3af; line-height: 1.8; margin-bottom: 2rem; }
+        .feature-pills { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        .pill { background: rgba(200,245,102,0.08); border: 1px solid rgba(200,245,102,0.18); color: var(--spore); border-radius: 100px; padding: 6px 14px; font-size: 0.8rem; }
+
+        /* ── PRODUCT PREVIEW ── */
+        .products-section { padding: 5rem 2rem; max-width: 1280px; margin: 0 auto; }
+        .section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+        .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .product-card { background: rgba(8,40,8,0.4); border: 1px solid rgba(255,255,255,0.06); border-radius: 2rem; overflow: hidden; transition: all 0.4s; cursor: pointer; }
+        .product-card:hover { transform: translateY(-8px); border-color: rgba(200,245,102,0.25); box-shadow: 0 24px 48px rgba(0,0,0,0.4); }
+        .product-img { height: 220px; overflow: hidden; position: relative; }
+        .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; filter: saturate(0.85); }
+        .product-card:hover .product-img img { transform: scale(1.07); }
+        .product-badge { position: absolute; top: 1rem; right: 1rem; background: var(--spore); color: var(--myco); border-radius: 100px; padding: 4px 12px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.05em; }
+        .product-body { padding: 1.5rem; }
+        .product-name { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--spore); margin-bottom: 0.5rem; }
+        .product-desc { color: #6b7280; font-size: 0.85rem; line-height: 1.6; margin-bottom: 1.25rem; }
+        .product-footer { display: flex; justify-content: space-between; align-items: center; }
+        .product-price { font-weight: 700; font-size: 1.1rem; }
+        .product-cta { font-size: 0.75rem; color: var(--spore); text-decoration: none; letter-spacing: 0.05em; display: flex; align-items: center; gap: 4px; }
+        .product-cta:hover { gap: 8px; }
+
+        /* ── PROCESS TEASER ── */
+        .process-teaser { margin: 0 2rem 5rem; background: linear-gradient(135deg, rgba(8,40,8,0.6) 0%, rgba(13,26,13,0.8) 100%); border: 1px solid rgba(200,245,102,0.1); border-radius: 3rem; overflow: hidden; max-width: 1280px; margin-left: auto; margin-right: auto; display: grid; grid-template-columns: 1fr 1fr; }
+        .pt-img { height: 100%; min-height: 320px; overflow: hidden; }
+        .pt-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.7) brightness(0.8); }
+        .pt-content { padding: 4rem; display: flex; flex-direction: column; justify-content: center; }
+        .steps-mini { margin: 1.5rem 0; display: flex; flex-direction: column; gap: 1rem; }
+        .step-mini { display: flex; align-items: center; gap: 1rem; }
+        .step-num { width: 32px; height: 32px; background: rgba(200,245,102,0.12); border: 1px solid rgba(200,245,102,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: var(--spore); flex-shrink: 0; }
+        .step-text { color: #9ca3af; font-size: 0.9rem; }
+
+        /* ── FOOTER ── */
+        footer { background: var(--forest-dark); border-top: 1px solid rgba(200,245,102,0.06); padding: 5rem 2rem 2rem; }
+        .footer-inner { max-width: 1280px; margin: 0 auto; }
+        .footer-top { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+        .footer-heading { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: white; margin-bottom: 1rem; }
+        .footer-heading span { color: var(--spore); }
+        .footer-sub { color: #6b7280; margin-bottom: 2rem; max-width: 320px; }
+        .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+        .contact-row { display: flex; align-items: center; gap: 12px; color: #d1fae5; font-size: 0.9rem; }
+        .contact-icon { width: 36px; height: 36px; background: rgba(200,245,102,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+        .footer-form { display: flex; flex-direction: column; gap: 1rem; }
+        .footer-form input, .footer-form textarea { background: rgba(200,245,102,0.04); border: 1px solid rgba(200,245,102,0.1); padding: 14px 20px; border-radius: 1rem; color: white; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.3s; resize: none; }
+        .footer-form input:focus, .footer-form textarea:focus { border-color: rgba(200,245,102,0.4); }
+        .footer-form textarea { min-height: 100px; }
+        .footer-form button { background: var(--spore); color: var(--myco); font-weight: 700; padding: 14px; border-radius: 1rem; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; letter-spacing: 0.05em; transition: all 0.3s; }
+        .footer-form button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,245,102,0.3); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid rgba(200,245,102,0.06); }
+        .footer-logo { font-family: 'Playfair Display', serif; font-weight: 700; color: white; }
+        .footer-copy { color: #4b5563; font-size: 0.8rem; }
+
+        /* ── GRAIN OVERLAY ── */
+        body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 999; opacity: 0.4; }
+
+        @media (max-width: 768px) {
+            .about-strip, .footer-top, .process-teaser { grid-template-columns: 1fr; }
+            .product-grid { grid-template-columns: 1fr; }
+            .hero-stats { display: none; }
+            .section-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">☀️ RAY Organics</a>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="products.html">Catalog</a>
+                <a href="process.html">Our Process</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-tag">Grown with solar energy · Bangalore, India</div>
+            <h1>Nature's <span>Sunshine</span><br>Underground.</h1>
+            <p class="hero-sub">RAY Organics bridges the gap between high-tech mycology and organic purity. Premium mushrooms grown with 100% sustainable energy.</p>
+            <div class="btn-group">
+                <a href="products.html" class="btn-primary">View Catalog →</a>
+                <a href="process.html" class="btn-ghost">Our Technology</a>
+            </div>
+        </div>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-num">3</div>
+                <div class="stat-label">Premium Varieties</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">100%</div>
+                <div class="stat-label">Organic Certified</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">4hr</div>
+                <div class="stat-label">Farm to Table</div>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <div class="scroll-line"></div>
+            <span>Scroll</span>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-strip">
+        <div class="about-img-wrap">
+            <img src="https://images.unsplash.com/photo-1611690986933-ca7bbcc4b23c?auto=format&fit=crop&w=800&q=80" alt="Mushroom farm" />
+            <div class="accent-box">🌱 Solar-Powered<br>Indoor Farm</div>
+        </div>
+        <div>
+            <div class="section-label">Who we are</div>
+            <h2>Grown in the city,<br>powered by the sun.</h2>
+            <p class="about-text">We're a student-founded mushroom farm operating out of Bangalore. Our climate-controlled facility runs entirely on solar energy — no pesticides, no compromise, just fungi at their finest.</p>
+            <div class="feature-pills">
+                <span class="pill">✦ HEPA Lab Inoculation</span>
+                <span class="pill">✦ IoT Climate Control</span>
+                <span class="pill">✦ Zero Pesticides</span>
+                <span class="pill">✦ Same-Day Harvest</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT PREVIEW -->
+    <section class="products-section">
+        <div class="section-header">
+            <div>
+                <div class="section-label">Our Collection</div>
+                <h2>Premium<br>Mushrooms</h2>
+            </div>
+            <a href="products.html" class="btn-ghost" style="white-space:nowrap">See All Products →</a>
+        </div>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?auto=format&fit=crop&w=600&q=80" alt="Lion's Mane mushroom" />
+                    <span class="product-badge">Nootropic</span>
+                </div>
+                <div class="product-body">
+                    <div class="product-name">Lion's Mane</div>
+                    <div class="product-desc">Supports focus, memory, and nerve growth. A true brain mushroom with a seafood-like texture.</div>
+                    <div class="product-footer">
+                        <span class="product-price">₹450 / 250g</span>
+                        <a href="products.html" class="product-cta">Order now →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1518791841217-8f162f1912da?auto=format&fit=crop&w=600&q=80" alt="Pink Oyster mushroom" />
+                    <span class="product-badge">Culinary</span>
+                </div>
+                <div class="product-body">
+                    <div class="product-name">Pink Oyster</div>
+                    <div class="product-desc">Vibrant tropical variety with a rich, savory umami finish. Stunning on the plate.</div>
+                    <div class="product-footer">
+                        <span class="product-price">₹300 / 250g</span>
+                        <a href="products.html" class="product-cta">Order now →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img">
+                    <img src="https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?auto=format&fit=crop&w=600&q=80" alt="Cordyceps mushroom" />
+                    <span class="product-badge">Energy</span>
+                </div>
+                <div class="product-body">
+                    <div class="product-name">Cordyceps</div>
+                    <div class="product-desc">Ancient adaptogen for endurance, energy, and respiratory support. Pure vitality.</div>
+                    <div class="product-footer">
+                        <span class="product-price">₹800 / 100g</span>
+                        <a href="products.html" class="product-cta">Order now →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS TEASER -->
+    <section style="padding: 0 2rem 5rem; max-width: 1280px; margin: 0 auto;">
+        <div class="process-teaser">
+            <div class="pt-img">
+                <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=800&q=80" alt="Lab process" />
+            </div>
+            <div class="pt-content">
+                <div class="section-label">How we do it</div>
+                <h2>Science meets<br>the forest floor.</h2>
+                <div class="steps-mini">
+                    <div class="step-mini"><div class="step-num">1</div><div class="step-text">Clean HEPA lab inoculation on sterilized organic grains</div></div>
+                    <div class="step-mini"><div class="step-num">2</div><div class="step-text">IoT sensors maintain perfect humidity, CO₂ & temperature</div></div>
+                    <div class="step-mini"><div class="step-num">3</div><div class="step-text">Harvested at peak, delivered within 4 hours</div></div>
+                </div>
+                <a href="process.html" class="btn-primary" style="width:fit-content; margin-top: 0.5rem;">Explore Our Tech →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div>
+                    <h2 class="footer-heading">Let's grow <span>together.</span></h2>
+                    <p class="footer-sub">Bringing the future of farming to your table, one fruiting body at a time.</p>
+                    <div class="contact-info">
+                        <div class="contact-row"><div class="contact-icon">📍</div> Bangalore, India</div>
+                        <div class="contact-row"><div class="contact-icon">✉️</div> hello@rayorganics.com</div>
+                    </div>
+                </div>
+                <form class="footer-form">
+                    <input type="text" placeholder="Your Name" />
+                    <input type="email" placeholder="Email Address" />
+                    <textarea placeholder="Tell us about your inquiry..."></textarea>
+                    <button type="button">Send Inquiry ✦</button>
+                </form>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-logo">☀️ RAY Organics</span>
+                <span class="footer-copy">© 2026 Student Project</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

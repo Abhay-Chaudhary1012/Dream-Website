@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAY Organics — Contact</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --spore: #c8f566; --myco: #0d1a0d; --forest-dark: #082808; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--myco); color: #f0faf0; font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+        body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 999; opacity: 0.4; }
+
+        /* NAV */
+        nav { position: fixed; top: 0; width: 100%; z-index: 100; background: rgba(13,26,13,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(200,245,102,0.08); padding: 1rem 2rem; }
+        .nav-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { display: flex; align-items: center; gap: 8px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.25rem; text-decoration: none; color: #f0faf0; }
+        .nav-links a { color: #9ca3af; text-decoration: none; margin-left: 2rem; font-size: 0.9rem; letter-spacing: 0.05em; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--spore); }
+
+        /* PAGE HEADER */
+        .page-header { padding: 10rem 2rem 4rem; max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: end; }
+        .section-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--spore); margin-bottom: 1.25rem; }
+        h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 900; line-height: 1.1; }
+        h1 em { color: var(--spore); font-style: italic; }
+        .header-sub { color: #6b7280; font-size: 0.95rem; line-height: 1.8; margin-top: 1rem; max-width: 400px; }
+        .header-info { display: flex; flex-direction: column; gap: 1rem; padding-bottom: 0.5rem; }
+        .info-row { display: flex; align-items: flex-start; gap: 1rem; }
+        .info-icon { width: 44px; height: 44px; background: rgba(200,245,102,0.08); border: 1px solid rgba(200,245,102,0.15); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+        .info-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--spore); margin-bottom: 0.25rem; }
+        .info-value { font-size: 0.95rem; color: #d1fae5; }
+        .info-sub { font-size: 0.78rem; color: #6b7280; margin-top: 0.15rem; }
+
+        /* DIVIDER */
+        .divider { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+        .divider hr { border: none; border-top: 1px solid rgba(200,245,102,0.08); }
+
+        /* MAIN CONTACT LAYOUT */
+        .contact-main { max-width: 1280px; margin: 0 auto; padding: 4rem 2rem; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5rem; align-items: start; }
+
+        /* FORM */
+        .form-section h2 { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .form-section h2 em { color: var(--spore); font-style: italic; }
+        .form-sub { color: #6b7280; font-size: 0.875rem; margin-bottom: 2.5rem; line-height: 1.7; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .form-group.full { grid-column: span 2; }
+        label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: #9ca3af; }
+        input, textarea, select { background: rgba(200,245,102,0.04); border: 1px solid rgba(200,245,102,0.1); padding: 14px 18px; border-radius: 1rem; color: white; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none; transition: all 0.3s; resize: none; width: 100%; }
+        input:focus, textarea:focus, select:focus { border-color: rgba(200,245,102,0.4); background: rgba(200,245,102,0.06); }
+        textarea { min-height: 120px; }
+        select option { background: var(--forest-dark); color: #f0faf0; }
+        .inquiry-types { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.5rem; }
+        .inquiry-tag { border: 1px solid rgba(200,245,102,0.15); color: #9ca3af; border-radius: 100px; padding: 6px 14px; font-size: 0.78rem; cursor: pointer; transition: all 0.25s; user-select: none; background: transparent; font-family: 'DM Sans', sans-serif; }
+        .inquiry-tag.selected, .inquiry-tag:hover { background: rgba(200,245,102,0.1); border-color: rgba(200,245,102,0.4); color: var(--spore); }
+        .btn-submit { background: var(--spore); color: var(--myco); font-weight: 700; padding: 16px 40px; border-radius: 100px; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; letter-spacing: 0.05em; transition: all 0.3s; width: 100%; margin-top: 0.5rem; }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(200,245,102,0.3); }
+        .success-msg { display: none; background: rgba(200,245,102,0.08); border: 1px solid rgba(200,245,102,0.25); border-radius: 1rem; padding: 1.5rem; text-align: center; margin-top: 1rem; }
+        .success-msg.show { display: block; }
+        .success-msg p { color: var(--spore); font-size: 0.9rem; }
+
+        /* SIDEBAR */
+        .contact-sidebar { display: flex; flex-direction: column; gap: 1.5rem; position: sticky; top: 7rem; }
+        .sidebar-card { background: rgba(8,40,8,0.4); border: 1px solid rgba(200,245,102,0.08); border-radius: 2rem; overflow: hidden; transition: border-color 0.3s; }
+        .sidebar-card:hover { border-color: rgba(200,245,102,0.18); }
+        .sidebar-card-img { height: 180px; overflow: hidden; }
+        .sidebar-card-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.7); }
+        .sidebar-card-body { padding: 1.5rem; }
+        .sidebar-card-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--spore); margin-bottom: 0.5rem; }
+        .sidebar-card-text { color: #6b7280; font-size: 0.83rem; line-height: 1.7; }
+        .sidebar-link { display: inline-flex; align-items: center; gap: 6px; color: var(--spore); font-size: 0.8rem; margin-top: 0.75rem; text-decoration: none; transition: gap 0.2s; }
+        .sidebar-link:hover { gap: 10px; }
+
+        /* HOURS */
+        .hours-card { background: rgba(8,40,8,0.35); border: 1px solid rgba(200,245,102,0.08); border-radius: 1.75rem; padding: 1.75rem; }
+        .hours-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--spore); margin-bottom: 1.25rem; }
+        .hours-row { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 0; border-bottom: 1px solid rgba(200,245,102,0.06); }
+        .hours-row:last-child { border-bottom: none; }
+        .hours-day { color: #9ca3af; font-size: 0.875rem; }
+        .hours-time { color: #d1fae5; font-size: 0.875rem; font-weight: 500; }
+        .hours-closed { color: #4b5563; }
+        .live-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(200,245,102,0.1); border: 1px solid rgba(200,245,102,0.2); border-radius: 100px; padding: 4px 12px; font-size: 0.68rem; color: var(--spore); letter-spacing: 0.08em; margin-bottom: 1rem; }
+        .live-dot { width: 6px; height: 6px; background: var(--spore); border-radius: 50%; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:0.5; transform:scale(0.8); } }
+
+        /* MAP-LIKE CARD */
+        .location-card { background: rgba(8,40,8,0.35); border: 1px solid rgba(200,245,102,0.08); border-radius: 1.75rem; overflow: hidden; }
+        .location-img { height: 160px; overflow: hidden; }
+        .location-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.5) hue-rotate(60deg); }
+        .location-body { padding: 1.5rem; }
+        .location-name { font-weight: 700; margin-bottom: 0.25rem; }
+        .location-addr { color: #6b7280; font-size: 0.83rem; line-height: 1.6; }
+
+        /* FAQ STRIP */
+        .faq-section { max-width: 1280px; margin: 0 auto; padding: 0 2rem 5rem; }
+        .faq-header { margin-bottom: 2.5rem; }
+        .faq-header h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; }
+        .faq-header h2 em { color: var(--spore); font-style: italic; }
+        .faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .faq-item { background: rgba(8,40,8,0.3); border: 1px solid rgba(200,245,102,0.07); border-radius: 1.5rem; padding: 1.75rem; cursor: pointer; transition: all 0.3s; }
+        .faq-item:hover { border-color: rgba(200,245,102,0.18); }
+        .faq-q { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.75rem; display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+        .faq-toggle { color: var(--spore); font-size: 1.25rem; line-height: 1; flex-shrink: 0; transition: transform 0.3s; }
+        .faq-item.open .faq-toggle { transform: rotate(45deg); }
+        .faq-a { color: #6b7280; font-size: 0.85rem; line-height: 1.75; display: none; }
+        .faq-item.open .faq-a { display: block; }
+
+        /* FOOTER */
+        footer { background: var(--forest-dark); border-top: 1px solid rgba(200,245,102,0.06); padding: 4rem 2rem 2rem; }
+        .footer-inner { max-width: 1280px; margin: 0 auto; }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+        .footer-logo { font-family: 'Playfair Display', serif; font-weight: 700; color: white; }
+        .footer-copy { color: #4b5563; font-size: 0.8rem; }
+        .footer-nav { display: flex; gap: 2rem; }
+        .footer-nav a { color: #6b7280; text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        .footer-nav a:hover { color: var(--spore); }
+
+        @media (max-width: 768px) {
+            .page-header, .contact-main { grid-template-columns: 1fr; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full { grid-column: span 1; }
+            .faq-grid { grid-template-columns: 1fr; }
+            .contact-sidebar { position: static; }
+            .footer-nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">☀️ RAY Organics</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Catalog</a>
+                <a href="process.html">Our Process</a>
+                <a href="about.html">About</a>
+                <a href="contact.html" class="active">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+        <div>
+            <div class="section-label">Get in Touch</div>
+            <h1>Let's grow <em>something</em><br>together.</h1>
+            <p class="header-sub">Whether you want to order, collaborate, or just ask about mushrooms — our inbox is always open.</p>
+        </div>
+        <div class="header-info">
+            <div class="info-row">
+                <div class="info-icon">📍</div>
+                <div>
+                    <div class="info-label">Location</div>
+                    <div class="info-value">Bangalore, Karnataka</div>
+                    <div class="info-sub">Local delivery only within Bangalore</div>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-icon">✉️</div>
+                <div>
+                    <div class="info-label">Email</div>
+                    <div class="info-value">hello@rayorganics.com</div>
+                    <div class="info-sub">We reply within 24 hours</div>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-icon">📱</div>
+                <div>
+                    <div class="info-label">WhatsApp</div>
+                    <div class="info-value">+91 98765 43210</div>
+                    <div class="info-sub">For quick order queries</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"><hr /></div>
+
+    <!-- MAIN CONTACT -->
+    <div class="contact-main">
+        <!-- FORM -->
+        <div class="form-section">
+            <h2>Send us a <em>message.</em></h2>
+            <p class="form-sub">Tell us what you're looking for and we'll get back to you with a personalised response. No automated replies, we promise.</p>
+
+            <div style="margin-bottom:1.5rem;">
+                <label style="display:block; margin-bottom:0.75rem;">What's this about?</label>
+                <div class="inquiry-types">
+                    <button class="inquiry-tag selected" onclick="toggleTag(this)">🛒 Order Mushrooms</button>
+                    <button class="inquiry-tag" onclick="toggleTag(this)">🍽️ Restaurant / Wholesale</button>
+                    <button class="inquiry-tag" onclick="toggleTag(this)">🤝 Collaboration</button>
+                    <button class="inquiry-tag" onclick="toggleTag(this)">🌱 Workshop Booking</button>
+                    <button class="inquiry-tag" onclick="toggleTag(this)">❓ General Question</button>
+                    <button class="inquiry-tag" onclick="toggleTag(this)">📸 Press / Media</button>
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" placeholder="Arjun" />
+                </div>
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" placeholder="Sharma" />
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="arjun@example.com" />
+                </div>
+                <div class="form-group">
+                    <label>Phone (optional)</label>
+                    <input type="tel" placeholder="+91 98765 43210" />
+                </div>
+                <div class="form-group full">
+                    <label>Which mushroom(s) are you interested in?</label>
+                    <select>
+                        <option value="">Select a variety...</option>
+                        <option>Lion's Mane — ₹450 / 250g</option>
+                        <option>Pink Oyster — ₹300 / 250g</option>
+                        <option>Cordyceps — ₹800 / 100g</option>
+                        <option>Multiple varieties</option>
+                        <option>Not sure yet</option>
+                    </select>
+                </div>
+                <div class="form-group full">
+                    <label>Message</label>
+                    <textarea placeholder="Tell us a bit more about what you need — quantities, frequency, any specific requirements..."></textarea>
+                </div>
+            </div>
+            <button class="btn-submit" onclick="submitForm()">Send Message ✦</button>
+            <div class="success-msg" id="successMsg">
+                <p>🌱 Message received! We'll get back to you within 24 hours.</p>
+            </div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="contact-sidebar">
+            <div class="live-badge">
+                <div class="live-dot"></div>
+                Currently accepting orders
+            </div>
+
+            <div class="sidebar-card">
+                <div class="sidebar-card-img">
+                    <img src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?auto=format&fit=crop&w=500&q=80" alt="Fresh mushrooms" />
+                </div>
+                <div class="sidebar-card-body">
+                    <div class="sidebar-card-title">Next Harvest Batch</div>
+                    <div class="sidebar-card-text">All three varieties are currently in grow. Estimated availability: this weekend. Order by Thursday for guaranteed allocation.</div>
+                    <a href="products.html" class="sidebar-link">See Catalog →</a>
+                </div>
+            </div>
+
+            <div class="hours-card">
+                <div class="hours-title">Delivery Hours</div>
+                <div class="hours-row">
+                    <span class="hours-day">Monday – Friday</span>
+                    <span class="hours-time">8 AM – 7 PM</span>
+                </div>
+                <div class="hours-row">
+                    <span class="hours-day">Saturday</span>
+                    <span class="hours-time">9 AM – 4 PM</span>
+                </div>
+                <div class="hours-row">
+                    <span class="hours-day">Sunday</span>
+                    <span class="hours-time hours-closed">No delivery</span>
+                </div>
+                <div style="margin-top:1rem; font-size:0.75rem; color:#4b5563; line-height:1.6;">All orders placed before 6 AM are delivered same day. Orders after 6 AM are scheduled next day.</div>
+            </div>
+
+            <div class="location-card">
+                <div class="location-img">
+                    <img src="https://images.unsplash.com/photo-1596438459194-f275f413d6ff?auto=format&fit=crop&w=600&q=80" alt="Bangalore" />
+                </div>
+                <div class="location-body">
+                    <div class="location-name">Based in Bangalore</div>
+                    <div class="location-addr">We currently deliver within Bangalore city limits only. Minimum order: ₹300. Free delivery for orders above ₹800.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section">
+        <div class="faq-header">
+            <div class="section-label">Common Questions</div>
+            <h2>Things people <em>ask us</em></h2>
+        </div>
+        <div class="faq-grid">
+            <div class="faq-item open" onclick="toggleFaq(this)">
+                <div class="faq-q">How fresh are the mushrooms?<span class="faq-toggle">+</span></div>
+                <div class="faq-a">We harvest on the day of delivery — usually 3–4 hours before your order arrives. We never refrigerate post-harvest to preserve the full nutrient and flavour profile.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-q">Do you offer restaurant or bulk pricing?<span class="faq-toggle">+</span></div>
+                <div class="faq-a">Yes! We have dedicated wholesale pricing for restaurants, cafés, and health food stores. Contact us through the form above and select "Restaurant / Wholesale" for a custom quote.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-q">Can I visit the farm?<span class="faq-toggle">+</span></div>
+                <div class="faq-a">We host monthly open farm days and free cultivation workshops. Follow our socials or sign up via the contact form to be notified about upcoming visits.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-q">Are your mushrooms certified organic?<span class="faq-toggle">+</span></div>
+                <div class="faq-a">We use 100% organic substrate and zero pesticides or synthetic nutrients. We're in the process of obtaining NPOP organic certification — in the meantime, we welcome farm visits to see our practices firsthand.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-q">What's the minimum order?<span class="faq-toggle">+</span></div>
+                <div class="faq-a">Our minimum order is ₹300, which is roughly one pack of Pink Oyster or Lion's Mane. Free delivery kicks in at ₹800. We don't enforce a maximum — happy to accommodate large orders with advance notice.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-q">How should I store the mushrooms?<span class="faq-toggle">+</span></div>
+                <div class="faq-a">Keep them in a paper bag in the vegetable drawer of your fridge. Avoid sealed plastic — mushrooms need to breathe. Best consumed within 5–7 days of delivery, though fresh is always better.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-bottom">
+                <span class="footer-logo">☀️ RAY Organics</span>
+                <div class="footer-nav">
+                    <a href="index.html">Home</a>
+                    <a href="products.html">Catalog</a>
+                    <a href="process.html">Process</a>
+                    <a href="about.html">About</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+                <span class="footer-copy">© 2026 Student Project</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleTag(el) {
+            el.classList.toggle('selected');
+        }
+        function toggleFaq(el) {
+            el.classList.toggle('open');
+        }
+        function submitForm() {
+            const msg = document.getElementById('successMsg');
+            msg.classList.add('show');
+            setTimeout(() => msg.classList.remove('show'), 5000);
+        }
+    </script>
+</body>
+</html>

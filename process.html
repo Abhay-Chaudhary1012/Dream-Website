@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAY Organics — Our Process</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --spore: #c8f566; --myco: #0d1a0d; --forest-dark: #082808; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--myco); color: #f0faf0; font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+        body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 999; opacity: 0.4; }
+
+        nav { position: fixed; top: 0; width: 100%; z-index: 100; background: rgba(13,26,13,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(200,245,102,0.08); padding: 1rem 2rem; }
+        .nav-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { display: flex; align-items: center; gap: 8px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.25rem; text-decoration: none; color: #f0faf0; }
+        .nav-links a { color: #9ca3af; text-decoration: none; margin-left: 2rem; font-size: 0.9rem; letter-spacing: 0.05em; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--spore); }
+
+        /* HERO */
+        .process-hero { position: relative; padding: 10rem 2rem 6rem; overflow: hidden; }
+        .process-hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1800&q=80'); background-size: cover; background-position: center 30%; }
+        .process-hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(13,26,13,0.88) 0%, rgba(13,26,13,0.75) 50%, rgba(13,26,13,1) 100%); }
+        .process-hero-content { position: relative; z-index: 2; max-width: 860px; margin: 0 auto; text-align: center; }
+        .section-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--spore); margin-bottom: 1.25rem; }
+        h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 6vw, 5rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; }
+        h1 em { color: var(--spore); font-style: italic; }
+        .hero-sub { color: #9ca3af; font-size: 1.05rem; max-width: 560px; margin: 0 auto; line-height: 1.8; }
+
+        /* TIMELINE */
+        .timeline { max-width: 1000px; margin: 0 auto; padding: 4rem 2rem; }
+        .tl-step { display: grid; grid-template-columns: auto 1fr; gap: 3rem; margin-bottom: 5rem; align-items: start; position: relative; }
+        .tl-step::before { content: ''; position: absolute; left: 2.7rem; top: 5rem; bottom: -5rem; width: 1px; background: linear-gradient(to bottom, rgba(200,245,102,0.25), transparent); }
+        .tl-step:last-child::before { display: none; }
+        .tl-left { display: flex; flex-direction: column; align-items: center; gap: 0; }
+        .tl-num { width: 56px; height: 56px; background: var(--spore); color: var(--myco); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; flex-shrink: 0; }
+        .tl-content { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+        .tl-text h3 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .tl-text h3 span { color: var(--spore); }
+        .tl-text p { color: #9ca3af; line-height: 1.8; margin-bottom: 1.5rem; font-size: 0.95rem; }
+        .tl-detail { background: rgba(8,40,8,0.4); border: 1px solid rgba(200,245,102,0.08); border-radius: 1rem; padding: 1.25rem; }
+        .tl-detail-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--spore); margin-bottom: 0.5rem; }
+        .tl-detail-val { font-size: 0.9rem; color: #d1fae5; line-height: 1.6; }
+        .tl-img { height: 220px; border-radius: 1.5rem; overflow: hidden; border: 1px solid rgba(200,245,102,0.08); }
+        .tl-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.75); }
+
+        /* TECH GRID */
+        .tech-section { max-width: 1000px; margin: 0 auto; padding: 0 2rem 5rem; }
+        .tech-header { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; margin-bottom: 2rem; }
+        .tech-header em { color: var(--spore); font-style: italic; }
+        .tech-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+        .tech-card { background: rgba(8,40,8,0.35); border: 1px solid rgba(200,245,102,0.08); border-radius: 1.5rem; padding: 1.75rem; transition: all 0.3s; }
+        .tech-card:hover { border-color: rgba(200,245,102,0.2); transform: translateY(-4px); }
+        .tech-icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
+        .tech-name { font-weight: 700; margin-bottom: 0.5rem; }
+        .tech-desc { color: #6b7280; font-size: 0.85rem; line-height: 1.6; }
+        .tech-card.wide { grid-column: span 2; display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: center; }
+
+        /* PHOTO MOSAIC */
+        .mosaic { max-width: 1000px; margin: 0 auto; padding: 0 2rem 5rem; }
+        .mosaic-title { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; }
+        .mosaic-title em { color: var(--spore); font-style: italic; }
+        .mosaic-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 200px 200px; gap: 1rem; }
+        .mosaic-item { border-radius: 1.5rem; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); }
+        .mosaic-item img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.7); transition: filter 0.4s, transform 0.6s; }
+        .mosaic-item:hover img { filter: saturate(1); transform: scale(1.05); }
+        .mosaic-item:first-child { grid-row: span 2; }
+
+        /* CTA BANNER */
+        .cta-banner { max-width: 1000px; margin: 0 auto 5rem; padding: 0 2rem; }
+        .cta-inner { background: linear-gradient(135deg, rgba(200,245,102,0.1), rgba(8,40,8,0.6)); border: 1px solid rgba(200,245,102,0.2); border-radius: 2.5rem; padding: 3.5rem; text-align: center; }
+        .cta-title { font-family: 'Playfair Display', serif; font-size: 2.25rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .cta-title em { color: var(--spore); font-style: italic; }
+        .cta-sub { color: #9ca3af; margin-bottom: 2rem; max-width: 400px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+        .btn-primary { background: var(--spore); color: var(--myco); font-weight: 700; padding: 14px 32px; border-radius: 100px; text-decoration: none; font-size: 0.9rem; display: inline-block; transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(200,245,102,0.3); }
+
+        /* FOOTER */
+        footer { background: var(--forest-dark); border-top: 1px solid rgba(200,245,102,0.06); padding: 5rem 2rem 2rem; }
+        .footer-inner { max-width: 1280px; margin: 0 auto; }
+        .footer-top { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+        .footer-heading { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: white; margin-bottom: 1rem; }
+        .footer-heading span { color: var(--spore); }
+        .footer-sub { color: #6b7280; margin-bottom: 2rem; max-width: 320px; }
+        .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+        .contact-row { display: flex; align-items: center; gap: 12px; color: #d1fae5; font-size: 0.9rem; }
+        .contact-icon { width: 36px; height: 36px; background: rgba(200,245,102,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+        .footer-form { display: flex; flex-direction: column; gap: 1rem; }
+        .footer-form input, .footer-form textarea { background: rgba(200,245,102,0.04); border: 1px solid rgba(200,245,102,0.1); padding: 14px 20px; border-radius: 1rem; color: white; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.3s; resize: none; }
+        .footer-form input:focus, .footer-form textarea:focus { border-color: rgba(200,245,102,0.4); }
+        .footer-form textarea { min-height: 100px; }
+        .footer-form button { background: var(--spore); color: var(--myco); font-weight: 700; padding: 14px; border-radius: 1rem; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; transition: all 0.3s; }
+        .footer-form button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,245,102,0.3); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid rgba(200,245,102,0.06); }
+        .footer-logo { font-family: 'Playfair Display', serif; font-weight: 700; color: white; }
+        .footer-copy { color: #4b5563; font-size: 0.8rem; }
+
+        @media (max-width: 768px) {
+            .tl-content { grid-template-columns: 1fr; }
+            .tl-step { grid-template-columns: auto 1fr; gap: 1.5rem; }
+            .tech-grid { grid-template-columns: 1fr; }
+            .tech-card.wide { grid-column: span 1; grid-template-columns: 1fr; }
+            .mosaic-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+            .mosaic-item:first-child { grid-row: span 1; }
+            .footer-top { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">☀️ RAY Organics</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Catalog</a>
+                <a href="process.html" class="active">Our Process</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="process-hero">
+        <div class="process-hero-bg"></div>
+        <div class="process-hero-content">
+            <div class="section-label">The Science Behind the Fungi</div>
+            <h1>The Cycle of <em>Light.</em></h1>
+            <p class="hero-sub">From sterile spore to your doorstep — every step is precisely controlled, solar-powered, and optimised for maximum potency.</p>
+        </div>
+    </div>
+
+    <!-- TIMELINE -->
+    <div class="timeline">
+
+        <!-- STEP 1 -->
+        <div class="tl-step">
+            <div class="tl-left">
+                <div class="tl-num">1</div>
+            </div>
+            <div>
+                <div class="section-label">Step One</div>
+                <div class="tl-content">
+                    <div class="tl-text">
+                        <h3><span>Clean</span> Inoculation</h3>
+                        <p>Our lab inoculates spores into sterilized organic grain substrate using a HEPA-filtered positive-pressure environment. No outside air. No contaminants. Just pure culture.</p>
+                        <div class="tl-detail">
+                            <div class="tl-detail-label">Environment</div>
+                            <div class="tl-detail-val">ISO Class 5 equivalent clean room · Positive air pressure · UV sterilization cycle before every batch</div>
+                        </div>
+                    </div>
+                    <div class="tl-img">
+                        <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=600&q=80" alt="Lab environment" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="tl-step">
+            <div class="tl-left">
+                <div class="tl-num">2</div>
+            </div>
+            <div>
+                <div class="section-label">Step Two</div>
+                <div class="tl-content">
+                    <div class="tl-text">
+                        <h3><span>Climate</span> Control</h3>
+                        <p>We simulate the forest floor using a network of IoT sensors that monitor and adjust CO₂, humidity, temperature, and fresh air exchange every 30 seconds — 24/7.</p>
+                        <div class="tl-detail">
+                            <div class="tl-detail-label">Parameters Monitored</div>
+                            <div class="tl-detail-val">Temperature: 18–24°C · Humidity: 85–95% RH · CO₂: 800–1200ppm · FAE: 4 exchanges/hr</div>
+                        </div>
+                    </div>
+                    <div class="tl-img">
+                        <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?auto=format&fit=crop&w=600&q=80" alt="Climate control" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="tl-step">
+            <div class="tl-left">
+                <div class="tl-num">3</div>
+            </div>
+            <div>
+                <div class="section-label">Step Three</div>
+                <div class="tl-content">
+                    <div class="tl-text">
+                        <h3><span>Peak</span> Harvest</h3>
+                        <p>We harvest exactly at the moment when nutrient density, flavour, and texture are at their absolute peak — typically just before the veil breaks. Delivered within 4 hours, no cold chain breaks.</p>
+                        <div class="tl-detail">
+                            <div class="tl-detail-label">Quality Check</div>
+                            <div class="tl-detail-val">Visual inspection · Weight-to-size ratio test · Same-day local delivery only</div>
+                        </div>
+                    </div>
+                    <div class="tl-img">
+                        <img src="https://images.unsplash.com/photo-1611690986933-ca7bbcc4b23c?auto=format&fit=crop&w=600&q=80" alt="Mushroom harvest" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TECH GRID -->
+    <div class="tech-section">
+        <div class="tech-header">Our <em>Technology</em> Stack</div>
+        <div class="tech-grid">
+            <div class="tech-card">
+                <div class="tech-icon">🔬</div>
+                <div class="tech-name">HEPA Filtration</div>
+                <div class="tech-desc">H14-grade HEPA filters remove 99.995% of airborne contaminants from our inoculation room.</div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">📡</div>
+                <div class="tech-name">IoT Sensor Network</div>
+                <div class="tech-desc">Custom Arduino-based sensors log 8 environmental parameters every 30 seconds.</div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">☀️</div>
+                <div class="tech-name">Solar Power</div>
+                <div class="tech-desc">4kW rooftop solar array powers all lighting, HVAC, and monitoring systems.</div>
+            </div>
+            <div class="tech-card">
+                <div class="tech-icon">🌾</div>
+                <div class="tech-name">Organic Substrate</div>
+                <div class="tech-desc">Locally sourced wheat bran and straw — composted back into soil after each run. Zero waste.</div>
+            </div>
+            <div class="tech-card wide">
+                <div class="tech-icon" style="font-size:2.5rem">🧫</div>
+                <div>
+                    <div class="tech-name">Agar Culture Library</div>
+                    <div class="tech-desc">We maintain a living library of isolated mushroom cultures on agar plates, allowing us to genetically verify and preserve our strains across generations. This ensures consistency in every batch we grow.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHOTO MOSAIC -->
+    <div class="mosaic">
+        <div class="mosaic-title">Inside the <em>Lab</em></div>
+        <div class="mosaic-grid">
+            <div class="mosaic-item">
+                <img src="https://images.unsplash.com/photo-1611690986933-ca7bbcc4b23c?auto=format&fit=crop&w=800&q=80" alt="Farm interior" />
+            </div>
+            <div class="mosaic-item">
+                <img src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?auto=format&fit=crop&w=500&q=80" alt="Lion's mane close up" />
+            </div>
+            <div class="mosaic-item">
+                <img src="https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?auto=format&fit=crop&w=500&q=80" alt="Cordyceps" />
+            </div>
+            <div class="mosaic-item">
+                <img src="https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=500&q=80" alt="Lab equipment" />
+            </div>
+            <div class="mosaic-item">
+                <img src="https://images.unsplash.com/photo-1518791841217-8f162f1912da?auto=format&fit=crop&w=500&q=80" alt="Pink oyster" />
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA BANNER -->
+    <div class="cta-banner">
+        <div class="cta-inner">
+            <div class="cta-title">Ready to taste the <em>difference?</em></div>
+            <p class="cta-sub">Order fresh from our next harvest batch. Available for local delivery in Bangalore.</p>
+            <a href="products.html" class="btn-primary">Browse the Catalog →</a>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div>
+                    <h2 class="footer-heading">Let's grow <span>together.</span></h2>
+                    <p class="footer-sub">Bringing the future of farming to your table, one fruiting body at a time.</p>
+                    <div class="contact-info">
+                        <div class="contact-row"><div class="contact-icon">📍</div> Bangalore, India</div>
+                        <div class="contact-row"><div class="contact-icon">✉️</div> hello@rayorganics.com</div>
+                    </div>
+                </div>
+                <form class="footer-form">
+                    <input type="text" placeholder="Your Name" />
+                    <input type="email" placeholder="Email Address" />
+                    <textarea placeholder="Tell us about your inquiry..."></textarea>
+                    <button type="button">Send Inquiry ✦</button>
+                </form>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-logo">☀️ RAY Organics</span>
+                <span class="footer-copy">© 2026 Student Project</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

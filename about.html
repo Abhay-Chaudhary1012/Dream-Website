@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAY Organics — About Us</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --spore: #c8f566; --myco: #0d1a0d; --forest-dark: #082808; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--myco); color: #f0faf0; font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+        body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 999; opacity: 0.4; }
+
+        /* NAV */
+        nav { position: fixed; top: 0; width: 100%; z-index: 100; background: rgba(13,26,13,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(200,245,102,0.08); padding: 1rem 2rem; }
+        .nav-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { display: flex; align-items: center; gap: 8px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.25rem; text-decoration: none; color: #f0faf0; }
+        .nav-links a { color: #9ca3af; text-decoration: none; margin-left: 2rem; font-size: 0.9rem; letter-spacing: 0.05em; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--spore); }
+
+        /* HERO */
+        .about-hero { position: relative; padding: 10rem 2rem 5rem; overflow: hidden; }
+        .hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1444418776041-9c7e33cc5a9c?auto=format&fit=crop&w=1800&q=80'); background-size: cover; background-position: center 40%; }
+        .hero-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(13,26,13,0.93) 0%, rgba(13,26,13,0.7) 60%, rgba(13,26,13,0.98) 100%); }
+        .hero-content { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .section-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--spore); margin-bottom: 1.25rem; }
+        h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; }
+        h1 em { color: var(--spore); font-style: italic; }
+        .hero-p { color: #9ca3af; line-height: 1.9; font-size: 1rem; }
+        .hero-quote { border-left: 2px solid var(--spore); padding-left: 1.5rem; margin-top: 2rem; }
+        .hero-quote blockquote { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-style: italic; color: #d1fae5; line-height: 1.7; }
+        .hero-quote cite { display: block; margin-top: 0.75rem; font-size: 0.78rem; color: #6b7280; letter-spacing: 0.08em; text-transform: uppercase; font-style: normal; }
+
+        /* ORIGIN STORY */
+        .origin { max-width: 1280px; margin: 0 auto; padding: 5rem 2rem; display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; }
+        .origin-img-stack { position: relative; }
+        .img-main { border-radius: 2rem; overflow: hidden; aspect-ratio: 4/5; border: 1px solid rgba(200,245,102,0.1); }
+        .img-main img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8); }
+        .img-float { position: absolute; bottom: -2rem; right: -2rem; width: 55%; border-radius: 1.5rem; overflow: hidden; aspect-ratio: 4/3; border: 3px solid var(--myco); box-shadow: 0 24px 48px rgba(0,0,0,0.5); }
+        .img-float img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8); }
+        .year-badge { position: absolute; top: 1.5rem; left: -1.5rem; background: var(--spore); color: var(--myco); padding: 1rem 1.25rem; border-radius: 1rem; font-family: 'Playfair Display', serif; font-weight: 700; text-align: center; }
+        .year-badge .yr { font-size: 1.75rem; line-height: 1; }
+        .year-badge .yr-label { font-size: 0.65rem; letter-spacing: 0.08em; font-style: normal; font-family: 'DM Sans', sans-serif; }
+        h2 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 2.75rem); font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; }
+        h2 em { color: var(--spore); font-style: italic; }
+        .body-text { color: #9ca3af; line-height: 1.9; font-size: 0.95rem; margin-bottom: 1.25rem; }
+
+        /* VALUES */
+        .values-section { background: rgba(8,40,8,0.3); border-top: 1px solid rgba(200,245,102,0.06); border-bottom: 1px solid rgba(200,245,102,0.06); padding: 5rem 2rem; }
+        .values-inner { max-width: 1280px; margin: 0 auto; }
+        .values-header { text-align: center; margin-bottom: 4rem; }
+        .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .value-card { border: 1px solid rgba(200,245,102,0.08); border-radius: 2rem; padding: 2.5rem; transition: all 0.4s; background: rgba(13,26,13,0.5); }
+        .value-card:hover { border-color: rgba(200,245,102,0.25); transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .value-icon { font-size: 2.5rem; margin-bottom: 1.25rem; }
+        .value-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--spore); margin-bottom: 0.75rem; }
+        .value-desc { color: #6b7280; font-size: 0.875rem; line-height: 1.75; }
+
+        /* TEAM */
+        .team-section { max-width: 1280px; margin: 0 auto; padding: 5rem 2rem; }
+        .team-header { margin-bottom: 3rem; }
+        .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .team-card { background: rgba(8,40,8,0.35); border: 1px solid rgba(255,255,255,0.06); border-radius: 2rem; overflow: hidden; transition: all 0.4s; }
+        .team-card:hover { border-color: rgba(200,245,102,0.18); transform: translateY(-5px); }
+        .team-img { height: 260px; overflow: hidden; }
+        .team-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(30%) saturate(0.8); transition: filter 0.5s; }
+        .team-card:hover .team-img img { filter: grayscale(0%) saturate(1); }
+        .team-body { padding: 1.75rem; }
+        .team-name { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.25rem; }
+        .team-role { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--spore); margin-bottom: 0.75rem; }
+        .team-bio { color: #6b7280; font-size: 0.83rem; line-height: 1.7; }
+
+        /* MILESTONES */
+        .milestones { background: rgba(8,40,8,0.2); padding: 5rem 2rem; }
+        .milestones-inner { max-width: 1280px; margin: 0 auto; }
+        .milestone-row { display: grid; grid-template-columns: 120px 1px 1fr; gap: 2rem; margin-bottom: 3rem; align-items: start; }
+        .milestone-year { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; color: var(--spore); text-align: right; padding-top: 4px; }
+        .milestone-line { background: linear-gradient(to bottom, rgba(200,245,102,0.4), rgba(200,245,102,0.05)); width: 1px; }
+        .milestone-dot-wrap { position: relative; }
+        .milestone-dot { position: absolute; left: -2.45rem; top: 6px; width: 10px; height: 10px; background: var(--spore); border-radius: 50%; }
+        .milestone-title { font-weight: 700; margin-bottom: 0.4rem; font-size: 1rem; }
+        .milestone-desc { color: #6b7280; font-size: 0.875rem; line-height: 1.7; }
+
+        /* STATS BANNER */
+        .stats-banner { max-width: 1280px; margin: 0 auto; padding: 0 2rem 5rem; }
+        .stats-inner { background: linear-gradient(135deg, rgba(200,245,102,0.08), rgba(8,40,8,0.5)); border: 1px solid rgba(200,245,102,0.15); border-radius: 2.5rem; padding: 3.5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
+        .stat-item {}
+        .stat-num { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 900; color: var(--spore); line-height: 1; }
+        .stat-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: #6b7280; margin-top: 0.5rem; }
+
+        /* CTA */
+        .cta-section { max-width: 1280px; margin: 0 auto; padding: 0 2rem 5rem; text-align: center; }
+        .cta-inner { background: rgba(8,40,8,0.4); border: 1px solid rgba(200,245,102,0.1); border-radius: 2.5rem; padding: 4rem; }
+        .cta-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .cta-title em { color: var(--spore); font-style: italic; }
+        .cta-sub { color: #9ca3af; max-width: 440px; margin: 0 auto 2rem; line-height: 1.7; }
+        .btn-group { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+        .btn-primary { background: var(--spore); color: var(--myco); font-weight: 700; padding: 14px 32px; border-radius: 100px; text-decoration: none; font-size: 0.9rem; display: inline-block; transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(200,245,102,0.3); }
+        .btn-ghost { border: 1px solid rgba(200,245,102,0.3); color: var(--spore); padding: 14px 32px; border-radius: 100px; text-decoration: none; font-size: 0.9rem; display: inline-block; transition: all 0.3s; }
+        .btn-ghost:hover { background: rgba(200,245,102,0.06); }
+
+        /* FOOTER */
+        footer { background: var(--forest-dark); border-top: 1px solid rgba(200,245,102,0.06); padding: 5rem 2rem 2rem; }
+        .footer-inner { max-width: 1280px; margin: 0 auto; }
+        .footer-top { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+        .footer-heading { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: white; margin-bottom: 1rem; }
+        .footer-heading span { color: var(--spore); }
+        .footer-sub { color: #6b7280; margin-bottom: 2rem; max-width: 320px; }
+        .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+        .contact-row { display: flex; align-items: center; gap: 12px; color: #d1fae5; font-size: 0.9rem; }
+        .contact-icon { width: 36px; height: 36px; background: rgba(200,245,102,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+        .footer-form { display: flex; flex-direction: column; gap: 1rem; }
+        .footer-form input, .footer-form textarea { background: rgba(200,245,102,0.04); border: 1px solid rgba(200,245,102,0.1); padding: 14px 20px; border-radius: 1rem; color: white; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.3s; resize: none; }
+        .footer-form input:focus, .footer-form textarea:focus { border-color: rgba(200,245,102,0.4); }
+        .footer-form textarea { min-height: 100px; }
+        .footer-form button { background: var(--spore); color: var(--myco); font-weight: 700; padding: 14px; border-radius: 1rem; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; transition: all 0.3s; }
+        .footer-form button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,245,102,0.3); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid rgba(200,245,102,0.06); }
+        .footer-logo { font-family: 'Playfair Display', serif; font-weight: 700; color: white; }
+        .footer-copy { color: #4b5563; font-size: 0.8rem; }
+
+        @media (max-width: 768px) {
+            .hero-content, .origin, .footer-top { grid-template-columns: 1fr; }
+            .values-grid, .team-grid { grid-template-columns: 1fr; }
+            .stats-inner { grid-template-columns: 1fr 1fr; }
+            .img-float { display: none; }
+            .milestone-row { grid-template-columns: 80px 1px 1fr; }
+            .milestone-year { font-size: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">☀️ RAY Organics</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Catalog</a>
+                <a href="process.html">Our Process</a>
+                <a href="about.html" class="active">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="about-hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div>
+                <div class="section-label">Our Story</div>
+                <h1>Born from <em>curiosity,</em><br>grown with care.</h1>
+                <p class="hero-p">RAY Organics started as a college project with a single grow bag and a bold idea — that the future of food could be clean, local, and deeply intentional.</p>
+            </div>
+            <div class="hero-quote">
+                <blockquote>"We didn't start a mushroom farm because it was trendy. We started it because we genuinely believed fungi could change the way cities feed themselves."</blockquote>
+                <cite>— Founders, RAY Organics</cite>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORIGIN STORY -->
+    <section class="origin">
+        <div class="origin-img-stack">
+            <div class="year-badge">
+                <div class="yr">2024</div>
+                <div class="yr-label">Founded</div>
+            </div>
+            <div class="img-main">
+                <img src="https://images.unsplash.com/photo-1611690986933-ca7bbcc4b23c?auto=format&fit=crop&w=700&q=80" alt="Mushroom farm origin" />
+            </div>
+            <div class="img-float">
+                <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=500&q=80" alt="Lab work" />
+            </div>
+        </div>
+        <div style="padding-top: 2rem;">
+            <div class="section-label">How it started</div>
+            <h2>A project that refused<br>to <em>stay small.</em></h2>
+            <p class="body-text">It started in a hostel cupboard — two students, a pressure cooker, and a grow bag of wheat bran. The first crop of oyster mushrooms came in on a Tuesday. By Wednesday, five friends had placed orders.</p>
+            <p class="body-text">We spent the next few months obsessing over contamination rates, substrate formulas, and climate data. We read every research paper we could find. We visited farms across Karnataka. We failed a lot, then failed better.</p>
+            <p class="body-text">Today, RAY Organics runs a climate-controlled solar-powered facility producing three premium varieties — with plans to expand to six. But the mission hasn't changed: grow something extraordinary, as responsibly as possible.</p>
+        </div>
+    </section>
+
+    <!-- VALUES -->
+    <section class="values-section">
+        <div class="values-inner">
+            <div class="values-header">
+                <div class="section-label">What drives us</div>
+                <h2>Our <em>Values</em></h2>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🌱</div>
+                    <div class="value-title">Radical Transparency</div>
+                    <div class="value-desc">We share everything — our process, our substrate recipes, our failure rates. If we make a mistake, you'll hear about it first. No greenwashing. No buzzwords without substance.</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🔬</div>
+                    <div class="value-title">Science-First</div>
+                    <div class="value-desc">Every decision we make is rooted in peer-reviewed mycology. We don't make health claims we can't back up. We don't cut corners to increase yield. Quality is non-negotiable.</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">☀️</div>
+                    <div class="value-title">Low Footprint</div>
+                    <div class="value-desc">Solar-powered facility. Spent substrate composted back into soil. Local delivery only. We're obsessed with closing our loops and minimising our impact on this city we love.</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <div class="value-title">Community Rooted</div>
+                    <div class="value-desc">We source our organic grain locally, partner with Bangalore restaurants, and run free mushroom cultivation workshops. Growing food means growing community.</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">⚗️</div>
+                    <div class="value-title">Always Experimenting</div>
+                    <div class="value-desc">Our culture library is constantly expanding. We're always trialling new substrates, new species, new delivery formats. Standing still isn't in our vocabulary.</div>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🍽️</div>
+                    <div class="value-title">Flavour Matters</div>
+                    <div class="value-desc">Functional food should also be delicious food. We collaborate with chefs and foodies to ensure everything we grow is genuinely beautiful on the plate.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="team-section">
+        <div class="team-header">
+            <div class="section-label">The people behind the spores</div>
+            <h2>Meet the <em>Team</em></h2>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-img">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Team member" />
+                </div>
+                <div class="team-body">
+                    <div class="team-name">Aryan Mehta</div>
+                    <div class="team-role">Co-Founder · Lab & Cultivation</div>
+                    <div class="team-bio">Biotechnology student obsessed with fungal genetics. Manages inoculation, culture library, and strain development. Has read more mycology papers than any human should.</div>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-img">
+                    <img src="https://images.unsplash.com/photo-1494790108755-2616b9c3b0f7?auto=format&fit=crop&w=500&q=80" alt="Team member" />
+                </div>
+                <div class="team-body">
+                    <div class="team-name">Rhea Nair</div>
+                    <div class="team-role">Co-Founder · Operations & Design</div>
+                    <div class="team-bio">Design student turned sustainable food entrepreneur. Built the IoT monitoring system from scratch and handles everything from branding to delivery logistics.</div>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-img">
+                    <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=500&q=80" alt="Team member" />
+                </div>
+                <div class="team-body">
+                    <div class="team-name">Vikram Soni</div>
+                    <div class="team-role">Growth & Community</div>
+                    <div class="team-bio">Marketing student and resident food nerd. Organises grower workshops, manages restaurant partnerships, and taste-tests every single batch. Tough job, but someone's got to do it.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MILESTONES -->
+    <section class="milestones">
+        <div class="milestones-inner">
+            <div style="margin-bottom:3rem;">
+                <div class="section-label">Our journey</div>
+                <h2>From one grow bag<br>to a <em>real farm.</em></h2>
+            </div>
+            <div class="milestone-row">
+                <div class="milestone-year">2024</div>
+                <div class="milestone-line"></div>
+                <div class="milestone-dot-wrap">
+                    <div class="milestone-dot"></div>
+                    <div class="milestone-title">The First Flush</div>
+                    <div class="milestone-desc">First successful oyster mushroom harvest in a repurposed hostel cupboard. 400g. Consumed immediately by the team.</div>
+                </div>
+            </div>
+            <div class="milestone-row">
+                <div class="milestone-year">Jan '25</div>
+                <div class="milestone-line"></div>
+                <div class="milestone-dot-wrap">
+                    <div class="milestone-dot"></div>
+                    <div class="milestone-title">First Paying Customer</div>
+                    <div class="milestone-desc">A local chef placed our first real order — 2kg of Pink Oyster for his tasting menu. He's still a customer today.</div>
+                </div>
+            </div>
+            <div class="milestone-row">
+                <div class="milestone-year">Apr '25</div>
+                <div class="milestone-line"></div>
+                <div class="milestone-dot-wrap">
+                    <div class="milestone-dot"></div>
+                    <div class="milestone-title">Solar Facility Launched</div>
+                    <div class="milestone-desc">Moved into our current climate-controlled, solar-powered facility. Added HEPA filtration and IoT monitoring.</div>
+                </div>
+            </div>
+            <div class="milestone-row">
+                <div class="milestone-year">2026</div>
+                <div class="milestone-line"></div>
+                <div class="milestone-dot-wrap">
+                    <div class="milestone-dot"></div>
+                    <div class="milestone-title">Three Varieties, Growing Strong</div>
+                    <div class="milestone-desc">Now producing Lion's Mane, Pink Oyster, and Cordyceps. Delivering to 40+ regular customers across Bangalore.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats-banner">
+        <div class="stats-inner">
+            <div class="stat-item">
+                <div class="stat-num">3</div>
+                <div class="stat-label">Premium Varieties</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">40+</div>
+                <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">100%</div>
+                <div class="stat-label">Solar Powered</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-num">4hr</div>
+                <div class="stat-label">Farm to Table</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-section">
+        <div class="cta-inner">
+            <div class="cta-title">Want to grow <em>with us?</em></div>
+            <p class="cta-sub">Whether you're a chef, a health enthusiast, or just fungi-curious — we'd love to hear from you.</p>
+            <div class="btn-group">
+                <a href="contact.html" class="btn-primary">Get in Touch →</a>
+                <a href="products.html" class="btn-ghost">Browse Catalog</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div>
+                    <h2 class="footer-heading">Let's grow <span>together.</span></h2>
+                    <p class="footer-sub">Bringing the future of farming to your table, one fruiting body at a time.</p>
+                    <div class="contact-info">
+                        <div class="contact-row"><div class="contact-icon">📍</div> Bangalore, India</div>
+                        <div class="contact-row"><div class="contact-icon">✉️</div> hello@rayorganics.com</div>
+                    </div>
+                </div>
+                <form class="footer-form">
+                    <input type="text" placeholder="Your Name" />
+                    <input type="email" placeholder="Email Address" />
+                    <textarea placeholder="Tell us about your inquiry..."></textarea>
+                    <button type="button">Send Inquiry ✦</button>
+                </form>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-logo">☀️ RAY Organics</span>
+                <span class="footer-copy">© 2026 Student Project</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

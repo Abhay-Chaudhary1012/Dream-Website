@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAY Organics — Catalog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --spore: #c8f566; --myco: #0d1a0d; --forest-dark: #082808; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--myco); color: #f0faf0; font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+        body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 999; opacity: 0.4; }
+
+        nav { position: fixed; top: 0; width: 100%; z-index: 100; background: rgba(13,26,13,0.85); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(200,245,102,0.08); padding: 1rem 2rem; }
+        .nav-inner { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .nav-logo { display: flex; align-items: center; gap: 8px; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.25rem; text-decoration: none; color: #f0faf0; }
+        .nav-links a { color: #9ca3af; text-decoration: none; margin-left: 2rem; font-size: 0.9rem; letter-spacing: 0.05em; transition: color 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: var(--spore); }
+
+        /* PAGE HEADER */
+        .page-header { padding: 10rem 2rem 4rem; max-width: 1280px; margin: 0 auto; position: relative; }
+        .page-header::before { content: 'CATALOG'; position: absolute; top: 6rem; right: 0; font-family: 'Playfair Display', serif; font-size: 8rem; font-weight: 900; color: rgba(200,245,102,0.04); pointer-events: none; line-height: 1; }
+        .section-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--spore); margin-bottom: 1rem; }
+        h1 { font-family: 'Playfair Display', serif; font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 900; line-height: 1.1; }
+        h1 em { color: var(--spore); font-style: italic; }
+        .page-sub { color: #6b7280; font-size: 1rem; max-width: 480px; margin-top: 1rem; line-height: 1.7; }
+
+        /* CATALOG GRID */
+        .catalog { padding: 2rem; max-width: 1280px; margin: 0 auto; }
+        
+        /* FEATURED CARD */
+        .featured-card { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid rgba(200,245,102,0.1); border-radius: 2.5rem; overflow: hidden; margin-bottom: 1.5rem; background: rgba(8,40,8,0.3); }
+        .featured-img { position: relative; height: 460px; overflow: hidden; }
+        .featured-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8); transition: transform 0.8s; }
+        .featured-card:hover .featured-img img { transform: scale(1.04); }
+        .featured-badge { position: absolute; top: 1.5rem; left: 1.5rem; background: var(--spore); color: var(--myco); border-radius: 100px; padding: 6px 16px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+        .featured-body { padding: 3.5rem; display: flex; flex-direction: column; justify-content: center; }
+        .featured-name { font-family: 'Playfair Display', serif; font-size: 3rem; font-weight: 700; color: var(--spore); line-height: 1.1; margin-bottom: 1rem; }
+        .featured-desc { color: #9ca3af; line-height: 1.8; margin-bottom: 2rem; font-size: 1rem; }
+        .product-price { font-size: 1.5rem; font-weight: 700; color: #f0faf0; margin-bottom: 1.5rem; }
+        .product-price span { font-size: 0.85rem; color: #6b7280; font-weight: 400; }
+        .benefits { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 2rem; }
+        .benefit { display: flex; align-items: center; gap: 10px; color: #9ca3af; font-size: 0.85rem; }
+        .benefit::before { content: '✦'; color: var(--spore); font-size: 0.6rem; }
+        .btn-order { background: var(--spore); color: var(--myco); font-weight: 700; padding: 14px 32px; border-radius: 100px; text-decoration: none; font-size: 0.9rem; display: inline-block; transition: all 0.3s; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+        .btn-order:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(200,245,102,0.3); }
+
+        /* SMALL CARDS */
+        .small-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 5rem; }
+        .small-card { background: rgba(8,40,8,0.4); border: 1px solid rgba(255,255,255,0.06); border-radius: 2rem; overflow: hidden; transition: all 0.4s; }
+        .small-card:hover { transform: translateY(-6px); border-color: rgba(200,245,102,0.2); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+        .small-img { height: 260px; overflow: hidden; position: relative; }
+        .small-img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.8); transition: transform 0.6s; }
+        .small-card:hover .small-img img { transform: scale(1.06); }
+        .small-badge { position: absolute; top: 1rem; left: 1rem; background: rgba(13,26,13,0.8); border: 1px solid rgba(200,245,102,0.3); color: var(--spore); border-radius: 100px; padding: 5px 14px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; backdrop-filter: blur(8px); }
+        .small-body { padding: 2rem; }
+        .small-name { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--spore); margin-bottom: 0.5rem; }
+        .small-desc { color: #6b7280; font-size: 0.85rem; line-height: 1.6; margin-bottom: 1.5rem; }
+        .small-footer { display: flex; justify-content: space-between; align-items: center; }
+        .small-price { font-weight: 700; font-size: 1.1rem; }
+        .link-cta { font-size: 0.8rem; color: var(--spore); text-decoration: none; letter-spacing: 0.04em; transition: gap 0.2s; display: flex; align-items: center; gap: 4px; }
+        .link-cta:hover { gap: 8px; }
+
+        /* WHY RAY */
+        .why-strip { background: rgba(8,40,8,0.35); border: 1px solid rgba(200,245,102,0.08); border-radius: 2.5rem; padding: 3.5rem; margin-bottom: 5rem; }
+        .why-title { font-family: 'Playfair Display', serif; font-size: 1.75rem; font-weight: 700; margin-bottom: 2rem; text-align: center; }
+        .why-title em { color: var(--spore); font-style: italic; }
+        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .why-item { text-align: center; }
+        .why-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+        .why-label { font-weight: 700; margin-bottom: 0.4rem; }
+        .why-desc { color: #6b7280; font-size: 0.85rem; line-height: 1.6; }
+
+        /* FOOTER */
+        footer { background: var(--forest-dark); border-top: 1px solid rgba(200,245,102,0.06); padding: 5rem 2rem 2rem; }
+        .footer-inner { max-width: 1280px; margin: 0 auto; }
+        .footer-top { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+        .footer-heading { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 700; color: white; margin-bottom: 1rem; }
+        .footer-heading span { color: var(--spore); }
+        .footer-sub { color: #6b7280; margin-bottom: 2rem; max-width: 320px; }
+        .contact-info { display: flex; flex-direction: column; gap: 1rem; }
+        .contact-row { display: flex; align-items: center; gap: 12px; color: #d1fae5; font-size: 0.9rem; }
+        .contact-icon { width: 36px; height: 36px; background: rgba(200,245,102,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+        .footer-form { display: flex; flex-direction: column; gap: 1rem; }
+        .footer-form input, .footer-form textarea { background: rgba(200,245,102,0.04); border: 1px solid rgba(200,245,102,0.1); padding: 14px 20px; border-radius: 1rem; color: white; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.3s; resize: none; }
+        .footer-form input:focus, .footer-form textarea:focus { border-color: rgba(200,245,102,0.4); }
+        .footer-form textarea { min-height: 100px; }
+        .footer-form button { background: var(--spore); color: var(--myco); font-weight: 700; padding: 14px; border-radius: 1rem; border: none; cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; transition: all 0.3s; }
+        .footer-form button:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,245,102,0.3); }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; border-top: 1px solid rgba(200,245,102,0.06); }
+        .footer-logo { font-family: 'Playfair Display', serif; font-weight: 700; color: white; }
+        .footer-copy { color: #4b5563; font-size: 0.8rem; }
+
+        @media (max-width: 768px) {
+            .featured-card, .small-grid, .footer-top { grid-template-columns: 1fr; }
+            .featured-img { height: 280px; }
+            .why-grid { grid-template-columns: 1fr; }
+            .page-header::before { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="nav-logo">☀️ RAY Organics</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="products.html" class="active">Catalog</a>
+                <a href="process.html">Our Process</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="section-label">The RAY Collection</div>
+        <h1>Premium <em>Fungi,</em><br>Freshly Grown.</h1>
+        <p class="page-sub">Harvested at peak potency and delivered within 4 hours. No pesticides. No compromise.</p>
+    </div>
+
+    <div class="catalog">
+        <!-- FEATURED: Lion's Mane -->
+        <div class="featured-card">
+            <div class="featured-img">
+                <img src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?auto=format&fit=crop&w=900&q=80" alt="Lion's Mane mushroom" />
+                <span class="featured-badge">⭐ Featured</span>
+            </div>
+            <div class="featured-body">
+                <div class="section-label">Nootropic Mushroom</div>
+                <div class="featured-name">Lion's<br>Mane</div>
+                <div class="featured-desc">Known as the "smart mushroom," Lion's Mane supports cognitive clarity, memory, and nerve growth factor (NGF) production. With a delicate seafood-like texture, it's equally at home in the lab and the kitchen.</div>
+                <div class="benefits">
+                    <div class="benefit">Supports focus and memory</div>
+                    <div class="benefit">Rich in hericenones and erinacines</div>
+                    <div class="benefit">Subtle, buttery flavour profile</div>
+                </div>
+                <div class="product-price">₹450 <span>/ 250g bag</span></div>
+                <button class="btn-order">Place an Inquiry →</button>
+            </div>
+        </div>
+
+        <!-- SMALL GRID -->
+        <div class="small-grid">
+            <div class="small-card">
+                <div class="small-img">
+                    <img src="https://images.unsplash.com/photo-1518791841217-8f162f1912da?auto=format&fit=crop&w=800&q=80" alt="Pink Oyster mushroom" />
+                    <span class="small-badge">Culinary</span>
+                </div>
+                <div class="small-body">
+                    <div class="section-label">Tropical Variety</div>
+                    <div class="small-name">Pink Oyster</div>
+                    <div class="small-desc">A vibrant, visually stunning mushroom with an intense umami flavour. High in protein and B-vitamins. Sautée in butter or grill it — it's a showstopper either way.</div>
+                    <div class="small-footer">
+                        <span class="small-price">₹300 <span style="font-size:0.75rem;color:#6b7280;font-weight:400">/ 250g</span></span>
+                        <a href="#" class="link-cta">Inquire →</a>
+                    </div>
+                </div>
+            </div>
+            <div class="small-card">
+                <div class="small-img">
+                    <img src="https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?auto=format&fit=crop&w=800&q=80" alt="Cordyceps mushroom" />
+                    <span class="small-badge">Adaptogen</span>
+                </div>
+                <div class="small-body">
+                    <div class="section-label">Energy Mushroom</div>
+                    <div class="small-name">Cordyceps</div>
+                    <div class="small-desc">An ancient adaptogen revered for boosting energy, stamina, and respiratory function. Cordycepin and adenosine make it one of the most powerful functional fungi on Earth.</div>
+                    <div class="small-footer">
+                        <span class="small-price">₹800 <span style="font-size:0.75rem;color:#6b7280;font-weight:400">/ 100g</span></span>
+                        <a href="#" class="link-cta">Inquire →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WHY RAY -->
+        <div class="why-strip">
+            <div class="why-title">Why <em>RAY</em> is different</div>
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="why-icon">🔬</div>
+                    <div class="why-label">Lab-Grade Clean</div>
+                    <div class="why-desc">HEPA-filtered inoculation room. Sterilized substrate. Zero contamination risk.</div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">☀️</div>
+                    <div class="why-label">Solar Powered</div>
+                    <div class="why-desc">Our entire facility runs on solar. Low carbon, high quality, no compromise.</div>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">⏱️</div>
+                    <div class="why-label">4-Hour Harvest</div>
+                    <div class="why-desc">Picked at nutritional peak, delivered to your door the same day.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div>
+                    <h2 class="footer-heading">Let's grow <span>together.</span></h2>
+                    <p class="footer-sub">Bringing the future of farming to your table, one fruiting body at a time.</p>
+                    <div class="contact-info">
+                        <div class="contact-row"><div class="contact-icon">📍</div> Bangalore, India</div>
+                        <div class="contact-row"><div class="contact-icon">✉️</div> hello@rayorganics.com</div>
+                    </div>
+                </div>
+                <form class="footer-form">
+                    <input type="text" placeholder="Your Name" />
+                    <input type="email" placeholder="Email Address" />
+                    <textarea placeholder="Tell us about your inquiry..."></textarea>
+                    <button type="button">Send Inquiry ✦</button>
+                </form>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-logo">☀️ RAY Organics</span>
+                <span class="footer-copy">© 2026 Student Project</span>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
